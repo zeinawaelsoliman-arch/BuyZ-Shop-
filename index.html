@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>buyZ — Peel. Stick. Slay.</title>
+<style>
+:root{--green:#315f50;--deep:#214638;--mint:#e8f0eb;--cream:#fbfaf6;--ink:#23352d;--muted:#6e7d74;--line:#dce6df;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 Arial, sans-serif}
+header{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.nav{max-width:1180px;margin:auto;padding:10px 22px;display:flex;align-items:center;gap:18px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--deep);font-size:24px;text-decoration:none}
+.brand img{width:48px;height:48px;object-fit:cover;border-radius:50%}
+nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
+.cartbtn,.btn{border:0;border-radius:999px;background:var(--green);color:white;padding:11px 18px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+.cartbtn span{background:white;color:var(--green);border-radius:50%;padding:2px 7px;margin-left:5px}
+main{max-width:1180px;margin:auto;padding:0 22px}
+.hero{margin:28px 0 36px;background:linear-gradient(115deg,#dfeae2,#f5f4ed);border-radius:26px;padding:46px 6%;display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:center}
+.hero h1{font-size:clamp(36px,6vw,66px);line-height:1.02;margin:0 0 14px;color:var(--deep)}
+.hero p{max-width:560px;color:#52675c;font-size:18px}
+.hero img{width:100%;max-height:250px;object-fit:contain;border-radius:20px}
+.eyebrow{color:var(--green);font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:12px}
+h2{font-size:30px;color:var(--deep);margin:0 0 8px}.sub{color:var(--muted);margin:0 0 22px}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0 44px}
+.cat{background:white;border:1px solid var(--line);padding:16px;border-radius:16px;text-align:left;font-weight:700;color:var(--deep);cursor:pointer}
+.cat:hover,.cat.active{background:var(--mint);border-color:var(--green)}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:22px 0 48px}
+.card{background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;height:230px;object-fit:contain;background:#f4f5f1;padding:10px}
+.cardbody{padding:16px;display:flex;flex-direction:column;flex:1}
+.card h3{margin:0 0 4px;color:var(--deep)}.meta{font-size:13px;color:var(--muted);margin-bottom:12px}
+.price{font-weight:800;font-size:18px;margin-top:auto;margin-bottom:12px}
+.card .btn{width:100%;text-align:center}
+section{scroll-margin-top:90px;margin:42px 0}
+.custom{background:#eaf1eb;border-radius:22px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:25px}
+form{display:grid;gap:12px}label{font-weight:700;font-size:14px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #cbd8cf;border-radius:10px;font:inherit;background:white}
+textarea{min-height:90px;resize:vertical}
+.note{font-size:13px;color:var(--muted)}
+footer{background:var(--deep);color:white;margin-top:60px;padding:34px 22px}
+.foot{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{color:white}
+.overlay{position:fixed;inset:0;background:#10251dcc;z-index:10;display:none;justify-content:flex-end}
+.drawer{background:white;width:min(480px,100%);height:100%;padding:24px;overflow:auto}
+.drawerhead{display:flex;justify-content:space-between;align-items:center}
+.close{border:0;background:#edf2ed;border-radius:50%;width:38px;height:38px;font-size:20px;cursor:pointer}
+.cartrow{display:grid;grid-template-columns:68px 1fr auto;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:14px 0}
+.cartrow img{width:68px;height:68px;object-fit:contain;background:#f3f5f1;border-radius:9px}
+.qty{display:flex;align-items:center;gap:8px;margin-top:5px}.qty button{border:1px solid var(--line);background:#f5f7f4;border-radius:6px;padding:2px 8px;cursor:pointer}
+.totalrow{display:flex;justify-content:space-between;padding:8px 0}.grand{font-size:21px;font-weight:800;color:var(--deep)}
+.checkout{margin-top:18px;background:#f1f5f1;padding:16px;border-radius:14px}
+.empty{padding:28px;text-align:center;color:var(--muted)}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:30px 24px}.hero img{max-height:160px}.categories{grid-template-columns:repeat(2,1fr)}.products{grid-template-columns:repeat(2,1fr);gap:12px}.card img{height:160px}.custom{grid-template-columns:1fr}nav{gap:10px}nav a{font-size:12px}.nav{padding:8px 12px}.brand{font-size:20px}}
+@media(max-width:430px){.products{grid-template-columns:1fr 1fr}.card img{height:135px}.cardbody{padding:12px}.card h3{font-size:15px}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+<a class="brand" href="#"><img src="assets/logo.jpg" alt="buyZ logo">buyZ</a>
+<nav><a href="#shop">Shop</a><a href="#custom">Custom</a><a href="#about">About</a><a href="#delivery">Delivery</a></nav>
+<button class="cartbtn" onclick="toggleCart(true)">Cart <span id="cartCount">0</span></button>
+</div></header>
+<main>
+<div class="hero">
+<div><div class="eyebrow">Your ideas, your stickers</div><h1>Peel. Stick. Slay.</h1>
+<p>Find stickers that match your interests, your mood and your style. Pick your favourites or create something personal with buyZ.</p>
+<a class="btn" href="#shop">Shop the collections</a></div>
+<img src="assets/blue-aesthetic-design.jpg" alt="A selection of sticker designs">
+</div>
+<section id="shop"><div class="eyebrow">The buyZ shop</div><h2>Find your next favourite</h2><p class="sub">Every design is listed separately. Choose different designs and add them all to your cart.</p>
+<div class="categories" id="categories"></div>
+<div class="products" id="products"></div>
+</section>
+<section id="custom" class="custom">
+<div><div class="eyebrow">Made your way</div><h2>Can't find your design?</h2>
+<p>Tell us what you have in mind. You can send your own artwork or describe an idea and we'll discuss the design with you.</p>
+<p><b>Customized A4 sheet: 150 EGP</b><br><span class="note">A design preview is sent for your approval before printing. Custom requests are confirmed with you before payment.</span></p>
+</div>
+<form id="customForm">
+<label>Your name<input name="name" required placeholder="Name"></label>
+<label>Instagram or TikTok username<input name="social" required placeholder="@username"></label>
+<label>What would you like?<textarea name="idea" required placeholder="Describe your sticker idea or design..."></textarea></label>
+<label>Number of A4 sheets<input name="qty" type="number" min="1" value="1" required></label>
+<button class="btn" type="submit">Prepare custom request</button>
+<p class="note">This prepares a message for you to send to buyZ. No order is placed automatically.</p>
+</form>
+</section>
+<section id="about"><div class="eyebrow">A little about us</div><h2>Welcome to buyZ</h2><p>We're a sticker brand for people who love expressing their interests, creativity and personality. From football and basketball to movies, TV shows, cars, aesthetics and funny quotes, there's always something to match your vibe. Want something more personal? Bring us your design or idea and let's make it happen.</p></section>
+<section id="delivery"><div class="eyebrow">Before you order</div><h2>Ordering & delivery</h2>
+<div class="categories">
+<div class="cat">A4 sticker sheets<br><span class="note">Ready-made: 100 EGP</span></div>
+<div class="cat">Custom sheets<br><span class="note">150 EGP</span></div>
+<div class="cat">Preparation<br><span class="note">7–14 calendar days</span></div>
+<div class="cat">Delivery<br><span class="note">20 EGP flat fee</span></div>
+</div>
+<p><b>Material:</b> Paper. Not waterproof; reasonably durable with normal careful use.</p>
+<p><b>Payment:</b> Cash on delivery, mobile wallet or cash on collection.</p>
+<p><b>Delivery areas:</b> Smouha, Sporting, Fleming, El Attarin and Sidi Gaber near the station only. Please confirm your exact area before ordering.</p>
+<p><b>Collection:</b> Arranged privately after order confirmation. A collection address is not published on the website.</p>
+<p class="note">Orders are requests until buyZ confirms design availability, delivery coverage, preparation and payment details through social media.</p>
+</section>
+</main>
+<footer><div class="foot"><div><b>buyZ</b><br>Peel. Stick. Slay.</div><div>Instagram: <a href="https://www.instagram.com/buyz_alex/" target="_blank" rel="noopener">@buyz_alex</a><br>TikTok: <a href="https://www.tiktok.com/@buyz_alex" target="_blank" rel="noopener">@buyz_alex</a></div><div>Made for your kind of creativity.</div></div></footer>
+
+<div class="overlay" id="cartOverlay" onclick="if(event.target===this)toggleCart(false)">
+<div class="drawer"><div class="drawerhead"><h2>Your cart</h2><button class="close" onclick="toggleCart(false)">×</button></div>
+<div id="cartItems"></div><div class="checkout" id="checkoutBox" style="display:none">
+<div class="totalrow"><span>Subtotal</span><b id="subtotal">0 EGP</b></div>
+<div class="totalrow"><span>Delivery</span><b id="deliveryCost">20 EGP</b></div>
+<div class="totalrow grand"><span>Total</span><span id="grandTotal">20 EGP</span></div>
+<p class="note">Delivery is a flat 20 EGP for confirmed delivery orders. Collection arrangements are confirmed privately.</p>
+<form id="orderForm">
+<label>Your name<input name="name" autocomplete="name" required></label>
+<label>Instagram/TikTok username<input name="social" required placeholder="@username"></label>
+<label>Delivery or collection<select name="method" id="orderMethod" required><option value="">Choose one</option><option>Delivery</option><option>Private collection</option></select></label>
+<label>Area / notes<input name="area" required placeholder="e.g. Smouha / Sporting / Fleming"></label>
+<label>Payment method<select name="payment" required><option value="">Choose one</option><option>Cash on delivery</option><option>Mobile wallet</option><option>Cash on collection</option></select></label>
+<button class="btn" type="submit">Prepare order request</button>
+</form></div>
+</div></div>
+<script>
+const READY_MADE_PRICE=100;
+const DELIVERY_FEE=20;
+const products=[
+{id:"egypt1",name:"Egypt & Heritage — Design 1",category:"Other designs",img:"assets/egypt-design.jpg"},
+{id:"bridgerton1",name:"Bridgerton — Design 1",category:"Movies & TV",img:"assets/bridgerton-design.jpg"},
+{id:"football1",name:"Mohamed Salah & Football — Design 1",category:"Football",img:"assets/football-design.jpg"},
+{id:"blue1",name:"Blue Aesthetic — Design 1",category:"Aesthetic",img:"assets/blue-aesthetic-design.jpg"},
+{id:"basket1",name:"Kobe Bryant — Design 1",category:"Basketball",img:"assets/basketball-design.jpg"},
+{id:"funny1",name:"Funny & Quotes — Design 1",category:"Quotes & Funny",img:"assets/funny-design.jpg"},
+{id:"cars1",name:"Cars — Design 1",category:"Cars",img:"assets/cars-design.jpg"},
+{id:"gym1",name:"Gymnastics — Design 1",category:"Sports & Hobbies",img:"assets/gymnastics-design.jpg"},
+{id:"tv1",name:"TV & Film — Design 1",category:"Movies & TV",img:"assets/tv-design.jpg"}
+];
+let cart={};let active="All";
+try{cart=JSON.parse(localStorage.getItem("buyz_cart")||"{}")}catch(e){cart={}}
+function saveCart(){try{localStorage.setItem("buyz_cart",JSON.stringify(cart))}catch(e){}}
+const cats=["All","Football","Basketball","Movies & TV","Cars","Aesthetic","Quotes & Funny","Sports & Hobbies","Other designs"];
+function renderCats(){document.getElementById("categories").innerHTML=cats.map(c=>`<button class="cat ${active===c?'active':''}" onclick="setCategory('${c.replace(/'/g,"\\'")}')">${c}</button>`).join("")}
+function renderProducts(){let list=products.filter(p=>active==="All"||p.category===active);document.getElementById("products").innerHTML=list.map(p=>`<article class="card"><img src="${p.img}" alt="${p.name}"><div class="cardbody"><h3>${p.name}</h3><div class="meta">${p.category} · A4 sticker sheet</div><div class="price">${READY_MADE_PRICE} EGP</div><button class="btn" onclick="add('${p.id}')">Add to cart</button></div></article>`).join("")||"<p>No designs in this category yet. Try another category or request a custom design.</p>"}
+function setCategory(c){active=c;renderCats();renderProducts()}
+function add(id){cart[id]=(cart[id]||0)+1;saveCart();renderCart();toggleCart(true)}
+function change(id,n){cart[id]=(cart[id]||0)+n;if(cart[id]<=0)delete cart[id];saveCart();renderCart()}
+function toggleCart(open){document.getElementById("cartOverlay").style.display=open?"flex":"none"}
+function renderCart(){let entries=products.filter(p=>cart[p.id]);let count=Object.values(cart).reduce((a,b)=>a+b,0);document.getElementById("cartCount").textContent=count;
+document.getElementById("cartItems").innerHTML=entries.length?entries.map(p=>`<div class="cartrow"><img src="${p.img}" alt=""><div><b>${p.name}</b><div class="note">${READY_MADE_PRICE} EGP per sheet</div><div class="qty"><button onclick="change('${p.id}',-1)">−</button>${cart[p.id]}<button onclick="change('${p.id}',1)">+</button></div></div><b>${cart[p.id]*READY_MADE_PRICE} EGP</b></div>`).join(""):'<div class="empty">Your cart is empty. Explore the shop and add your favourite designs!</div>';
+let subtotal=entries.reduce((s,p)=>s+cart[p.id]*READY_MADE_PRICE,0);document.getElementById("checkoutBox").style.display=entries.length?"block":"none";document.getElementById("subtotal").textContent=subtotal+" EGP";let method=document.getElementById("orderMethod")?.value||"Delivery";
+let delivery=method==="Private collection"?0:DELIVERY_FEE;
+document.getElementById("deliveryCost").textContent=delivery+" EGP";
+document.getElementById("grandTotal").textContent=(subtotal+delivery)+" EGP"}
+function orderText(data,custom=false){let lines=custom?["buyZ CUSTOM DESIGN REQUEST",`Name: ${data.name}`,`Social: ${data.social}`,`Idea: ${data.idea}`,`Quantity: ${data.qty} A4 sheet(s)`,`Price estimate: ${Number(data.qty)*150} EGP`]:["buyZ ORDER REQUEST",`Name: ${data.name}`,`Social: ${data.social}`,`Method: ${data.method}`,`Area/notes: ${data.area}`,`Payment: ${data.payment}`,"Items:",...products.filter(p=>cart[p.id]).map(p=>`${p.name} x ${cart[p.id]} — ${cart[p.id]*READY_MADE_PRICE} EGP`),`Subtotal: ${products.reduce((s,p)=>s+(cart[p.id]||0)*READY_MADE_PRICE,0)} EGP`,`Delivery: ${data.method==="Delivery"?DELIVERY_FEE:0} EGP`,`Estimated total: ${products.reduce((s,p)=>s+(cart[p.id]||0)*READY_MADE_PRICE,0)+(data.method==="Delivery"?DELIVERY_FEE:0)} EGP`,"Please confirm availability and details."];return lines.join("\\n")}
+function prepareMessage(text){navigator.clipboard?.writeText(text).catch(()=>{});alert("Your order message is ready. It has been copied when clipboard access is available. Open Instagram @buyz_alex and send the message to confirm.");window.open("https://www.instagram.com/buyz_alex/","_blank")}
+document.getElementById("orderMethod").addEventListener("change",renderCart);
+document.getElementById("orderForm").addEventListener("submit",e=>{e.preventDefault();prepareMessage(orderText(Object.fromEntries(new FormData(e.target))));});
+document.getElementById("customForm").addEventListener("submit",e=>{e.preventDefault();prepareMessage(orderText(Object.fromEntries(new FormData(e.target)),true));});
+renderCats();renderProducts();renderCart();
+</script>
+</body></html>

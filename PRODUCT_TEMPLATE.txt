@@ -1,0 +1,10 @@
+PRODUCT LISTING TEMPLATE
+Copy one line into the products list in index.html:
+
+{id:"unique-id",name:"Product name — Design 1",category:"Football",img:"assets/your-image.jpg"},
+
+Replace:
+- unique-id: unique, no spaces (e.g. realmadrid1)
+- Product name: what customers see
+- category: one of the exact category names in README
+- your-image.jpg: exact image filename uploaded into assets/
